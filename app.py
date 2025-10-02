@@ -70,6 +70,29 @@ class Calculator:
         """Tangent (input in degrees)"""
         return math.tan(math.radians(angle_degrees))
     
+    
+    def solve_quadratic(self, a, b, c):
+        """
+        Solve quadratic equation ax^2 + bx + c = 0.
+        Returns two roots as a tuple (root1, root2).
+        Raises ValueError if roots are complex.
+        """
+        def validate_number(value):
+            if not isinstance(value, (int, float)):
+                raise TypeError("Input must be a number")
+
+        validate_number(a)
+        validate_number(b)
+        validate_number(c)
+
+        discriminant = b**2 - 4*a*c
+        if discriminant < 0:
+            raise ValueError("Complex roots are not supported")
+
+        root1 = (-b + math.sqrt(discriminant)) / (2 * a)
+        root2 = (-b - math.sqrt(discriminant)) / (2 * a)
+        return (root1, root2)
+    
     def evaluate_expression(self, expression):
         """Safely evaluate mathematical expressions"""
         try:
@@ -177,6 +200,25 @@ def main():
                     calc.history.append(f"{func_name}({angle}°) = {result}")
                 except (IndexError, ValueError) as e:
                     print(f"Usage: {func_name}(angle_in_degrees)")
+                continue
+
+            elif user_input.startswith('quadratic'):
+                try:
+                    # Extract comma separated coefficients between parentheses
+                    parts = user_input.split('(')[1].split(')')[0].split(',')
+                    if len(parts) != 3:
+                        raise ValueError("Please provide exactly three coefficients")
+
+                    a = float(parts[0].strip())
+                    b = float(parts[1].strip())
+                    c = float(parts[2].strip())
+
+                    roots = calc.solve_quadratic(a, b, c)
+                    print(f"Roots of {a}x^2 + {b}x + {c} = 0 are: {roots[0]} and {roots[1]}")
+                    calc.history.append(f"quadratic({a}, {b}, {c}) -> {roots}")
+
+                except (IndexError, ValueError, TypeError) as e:
+                    print("Usage: quadratic(a, b, c)  where a, b, and c are numbers")
                 continue
             
             else:

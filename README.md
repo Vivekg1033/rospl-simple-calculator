@@ -170,7 +170,23 @@ Potential improvements for future versions:
 
 ## Contributing
 
-Feel free to fork this repository and submit a pull request.
+We welcome contributions! To contribute:
+
+1. Fork the repository.
+2. Create a new branch: `git checkout -b improve-docs`.
+3. Make your changes to documentation or code.
+4. Commit your changes with a clear message.
+5. Push your branch: `git push origin improve-docs`.
+6. Open a Pull Request and describe your changes.
+
+Please adhere to the existing style and keep documentation clear and concise.
+
+## Troubleshooting
+
+- If you encounter "Cannot divide by zero!" error, ensure denominator is not zero.
+- For "Cannot calculate square root of negative number!", input only non-negative values.
+- Factorial requires a non-negative integer input.
+- Use correct syntax for functions, e.g., `sqrt(16)`, `factorial(5)`.
 
 ## License
 
